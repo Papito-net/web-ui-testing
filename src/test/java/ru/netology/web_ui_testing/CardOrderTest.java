@@ -53,9 +53,8 @@ class CardOrderTest {
 
     @Test
         // 2. Негативные тесты
-        // 2.1. Валидация поля name
     void shouldShowErrorWhenNameIsEmpty() {
-        // Пустое поле
+        // 2.1. Пустое поле name
         driver.findElement(By.cssSelector("[data-test-id=name] input")).sendKeys("");
         driver.findElement(By.cssSelector("[data-test-id=phone] input")).sendKeys("+79270000000");
         driver.findElement(By.cssSelector("[data-test-id=agreement]")).click();
@@ -67,7 +66,7 @@ class CardOrderTest {
 
     @Test
     void shouldShowErrorWhenNameIsInvalid() {
-        // Невалидное значение имени
+        // 2.2. Невалидное значение поля name
         driver.findElement(By.cssSelector("[data-test-id=name] input")).sendKeys("Vasiliy Ivanov");
         driver.findElement(By.cssSelector("[data-test-id=phone] input")).sendKeys("+79270000000");
         driver.findElement(By.cssSelector("[data-test-id=agreement]")).click();
@@ -79,18 +78,18 @@ class CardOrderTest {
 
     @Test
     void shouldSendFormWithValidName() {
-        // Валидное значение имени
+        // 2.3. Пустое поле phone
         driver.findElement(By.cssSelector("[data-test-id=name] input")).sendKeys("Василий Иванов");
-        driver.findElement(By.cssSelector("[data-test-id=phone] input")).sendKeys("+79270000000");
+        driver.findElement(By.cssSelector("[data-test-id=phone] input")).sendKeys("");
         driver.findElement(By.cssSelector("[data-test-id=agreement]")).click();
         driver.findElement(By.cssSelector("button.button")).click();
 
-        String text = driver.findElement(By.cssSelector("[data-test-id=order-success]")).getText();
-        assertEquals("Ваша заявка успешно отправлена! Наш менеджер свяжется с вами в ближайшее время.", text.trim());
+        String text = driver.findElement(By.cssSelector("[data-test-id='phone'].input_invalid .input__sub")).getText();
+        assertEquals("Поле обязательно для заполнения", text.trim());
     }
 
     @Test
-        // 2.2. Валидация поля phone
+        // 2.4. Невалидное значение phone
     void shouldShowErrorWhenPhoneIsInvalid() {
         driver.findElement(By.cssSelector("[data-test-id=name] input")).sendKeys("Василий Иванов");
         driver.findElement(By.cssSelector("[data-test-id=phone] input")).sendKeys("79270000000");
@@ -102,7 +101,7 @@ class CardOrderTest {
     }
 
     @Test
-        // 2.3. Не отмечен checkbox. Клик не делаем
+        // 2.5. Не отмечен checkbox. Клик не делаем
     void shouldShowErrorWhenAgreementIsUnchecked() {
         driver.findElement(By.cssSelector("[data-test-id=name] input")).sendKeys("Василий Иванов");
         driver.findElement(By.cssSelector("[data-test-id=phone] input")).sendKeys("+79270000000");
